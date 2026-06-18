@@ -69,6 +69,11 @@ class Verification extends Model
         return $this->morphTo();
     }
 
+    public function reviewer(): MorphTo
+    {
+        return $this->morphTo();
+    }
+
     public function isApproved(): bool
     {
         return $this->status === VerificationStatus::Approved;
@@ -79,23 +84,21 @@ class Verification extends Model
         return $this->status === VerificationStatus::Pending;
     }
 
-    /**
-     * Transition this verification to a new status, recording who reviewed it,
-     * when, and appending the change to the metadata history for an audit trail.
-     */
-    public function transitionTo(VerificationStatus $status, mixed $reviewer = null, ?string $reference = null, ?string $notes = null): static
+    public function transitionTo(VerificationStatus $status, ?Model $reviewer = null, ?string $reference = null, ?string $notes = null): static
     {
         $history = $this->metadata['history'] ?? [];
         $history[] = [
             'from' => $this->status?->value,
             'to' => $status->value,
-            'by' => $reviewer,
+            'by' => $reviewer ? $reviewer->getMorphClass().':'.$reviewer->getKey() : null,
             'at' => now()->toIso8601String(),
             'notes' => $notes,
         ];
 
         $this->status = $status;
-        $this->reviewed_by = $reviewer ?? $this->reviewed_by;
+        if ($reviewer) {
+            $this->reviewer()->associate($reviewer);
+        }
         $this->reviewed_at = now();
         $this->metadata = array_merge($this->metadata ?? [], ['history' => $history]);
 

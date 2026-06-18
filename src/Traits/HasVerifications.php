@@ -19,9 +19,6 @@ trait HasVerifications
         return $this->morphOne(config('verifications.model', Verification::class), 'verifiable')->latestOfMany();
     }
 
-    /**
-     * Whether the subject has an approved verification (optionally for a purpose).
-     */
     public function isVerified(?string $purpose = null): bool
     {
         return $this->verifications()

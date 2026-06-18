@@ -126,7 +126,7 @@ class VerificationController extends Controller
 
         $verification->transitionTo(
             $status,
-            $request->user()?->getAuthIdentifier(),
+            $request->user(),
             $validated['reference'] ?? null,
             $validated['notes'] ?? null,
         );

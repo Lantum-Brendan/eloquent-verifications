@@ -15,21 +15,19 @@ return new class extends Migration
                 $table->uuid('id')->primary();
                 $table->uuidMorphs('owner');
                 $table->nullableUuidMorphs('verifiable');
+                $table->nullableUuidMorphs('reviewer');
             } else {
                 $table->id();
                 $table->morphs('owner');
                 $table->nullableMorphs('verifiable');
+                $table->nullableMorphs('reviewer');
             }
 
-            // What is being verified (identity, business, address, payout_account, ...).
             $table->string('purpose')->default('identity');
             $table->string('status')->default('pending');
-            // External reference (e.g. a Credflare verification id) and provider name.
             $table->string('reference')->nullable();
             $table->string('provider')->nullable();
             $table->text('notes')->nullable();
-            // Who reviewed it (host user id/key, kept host-agnostic as a string).
-            $table->string('reviewed_by')->nullable();
             $table->timestamp('submitted_at')->nullable();
             $table->timestamp('reviewed_at')->nullable();
             $table->json('metadata')->nullable();

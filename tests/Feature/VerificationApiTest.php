@@ -85,6 +85,20 @@ class VerificationApiTest extends TestCase
     }
 
     #[Test]
+    public function the_reviewer_is_polymorphic(): void
+    {
+        $verification = Verification::create($this->payload());
+        $reviewer = Verification::create($this->payload(['verifiable_id' => 99]));
+
+        $verification->transitionTo(VerificationStatus::Approved, $reviewer);
+
+        $fresh = $verification->fresh();
+        $this->assertSame($reviewer->getMorphClass(), $fresh->reviewer_type);
+        $this->assertEquals($reviewer->getKey(), $fresh->reviewer_id);
+        $this->assertTrue($fresh->reviewer->is($reviewer));
+    }
+
+    #[Test]
     public function it_rejects_then_resets_a_verification(): void
     {
         $verification = Verification::create($this->payload());
