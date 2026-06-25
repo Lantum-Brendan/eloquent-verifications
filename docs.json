@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/whilesmart/docs-kit/main/schema/docs.schema.json",
+  "name": "Eloquent Verifications",
+  "description": "Polymorphic verification records (KYC, business, address, anything) attachable to any model for Laravel applications",
+  "icon": "shield-check",
+  "category": {
+    "language": "php",
+    "framework": "laravel"
+  },
+  "sidebar": [
+    { "title": "Installation", "path": "docs/installation.md" },
+    { "title": "Concepts", "path": "docs/concepts.md" },
+    { "title": "Quick Start", "path": "docs/quick-start.md" },
+    { "title": "HasVerifications Trait", "path": "docs/has-verifications-trait.md" },
+    { "title": "API Endpoints", "path": "docs/api-endpoints.md" },
+    { "title": "Status Transitions", "path": "docs/status-transitions.md" },
+    { "title": "Events", "path": "docs/events.md" },
+    { "title": "Configuration", "path": "docs/configuration.md" },
+    { "title": "Authorization & Tenancy", "path": "docs/authorization.md" }
+  ]
+}
